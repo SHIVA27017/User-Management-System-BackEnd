@@ -1,0 +1,62 @@
+###
+# Get all Users
+GET http://localhost:3000/api/users
+
+###
+# Get a user by id
+
+GET http://localhost:3000/api/users/68d38d77d9339933b91c6b1a
+
+###
+# create a new user
+POST http://localhost:3000/api/users
+Content-Type: application/json
+
+# {
+#   "name":"Zoey",
+#   "age":21,
+#   "email":"zoey@huntrix.com"
+# }
+
+# {
+#   "name":"Mira",
+#   "age":22,
+#   "email":"mira@huntrix.com"
+# }
+
+# {
+#   "name":"Rumi",
+#   "age":23,
+#   "email":"rumi@huntrix.com"
+# }
+
+# {
+#   "name":"Radha",
+#   "age":23,
+#   "email":"radha@huntrix.com"
+# }
+
+{
+  "name":"Elsa",
+  "age":23,
+  "email":"elsa@huntrix.com"
+}
+
+###
+# update a user by id
+PUT http://localhost:3000/api/users/68d38d77d9339933b91c6b1a
+Content-Type: application/json
+
+
+{
+  "name":"Zoey",
+  "age":20,
+  "email":"zoey@huntrix.com"
+}
+
+
+###
+# delete a user by id
+DELETE http://localhost:3000/api/users/68d396770fd9ac8a2f65374c
+
+

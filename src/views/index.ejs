@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Management System</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="shortcut icon" href="./images/favicon.png" type="image/x-icon" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>User Management</h1>
+
+      <!-- Signup Form -->
+      <form id="signupForm">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" required />
+        </div>
+        <div class="form-group">
+          <label for="age">Age</label>
+          <input type="number" id="age" name="age" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required />
+        </div>
+        <button type="submit">Add</button>
+      </form>
+
+      <!-- Users Table -->
+      <table id="usersTable">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Email</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (users && users.length > 0) { %> <% users.forEach(user => { %>
+          <tr data-id="<%= user._id %>">
+            <td><%= user.name %></td>
+            <td><%= user.age %></td>
+            <td><%= user.email %></td>
+            <td class="actions">
+              <button class="edit">Edit</button>
+              <button class="delete">Delete</button>
+            </td>
+          </tr>
+          <% }) %> <% } else { %>
+          <tr>
+            <td colspan="4" class="empty">No users found</td>
+          </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+
+    <script>
+      // Add User
+      document
+        .getElementById("signupForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const name = document.getElementById("name").value;
+          const age = document.getElementById("age").value;
+          const email = document.getElementById("email").value;
+
+          await fetch("/api/users", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name, age, email }),
+          });
+
+          e.target.reset(); // clear form
+          window.location.reload();
+        });
+
+      // Delete User
+      document.querySelectorAll(".delete").forEach((btn) => {
+        btn.addEventListener("click", async (e) => {
+          const id = e.target.closest("tr").dataset.id;
+          await fetch(`/api/users/${id}`, { method: "DELETE" });
+          window.location.reload();
+        });
+      });
+
+      // Edit User
+      document.querySelectorAll(".edit").forEach((btn) => {
+        btn.addEventListener("click", async (e) => {
+          const row = e.target.closest("tr");
+          const id = row.dataset.id;
+          const name = prompt("Enter new name:", row.children[0].innerText);
+          const age = prompt("Enter new age:", row.children[1].innerText);
+          const email = prompt("Enter new email:", row.children[2].innerText);
+
+          if (name && age && email) {
+            await fetch(`/api/users/${id}`, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ name, age, email }),
+            });
+            window.location.reload();
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
